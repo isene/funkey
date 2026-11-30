@@ -17,8 +17,24 @@
   window.ROOM = {
     KINDS: ["Arcade", "Shooting", "Thinking", "Adventure", "Racing"],
     GAMES: {
+      squad: {
+        kinds: ["Thinking"], v: "0.1", size: [960, 600], isnew: true,
+        line: "Eight men, three missions of 1944, and Germans you do not see until they fire.",
+        about: "A solo squad game in the spirit of the 1980s boxed games: you lead eight American paratroopers, and the game plays the Germans. " +
+          "Blow up the guns at Brecourt Manor, hold Pegasus Bridge at night, or take the houses of Foy in the snow. " +
+          "The Germans are hidden, and they stand in new places every time you play, so no mission plays the same way twice.",
+        alt: "squad: a hex map of fields and hedgerows in Normandy, American paratroopers moving on German guns",
+        help: "The arrows move the cursor. <kbd>Enter</kbd> picks a man, then the hex he walks to or the German he fires at; " +
+          "<kbd>Tab</kbd> picks the next man, <kbd>Esc</kbd> lets go. <kbd>G</kbd> throws a grenade at the hex under the cursor, " +
+          "<kbd>C</kbd> blows up the gun the man stands on, <kbd>R</kbd> has the sergeant rally the pinned man under the cursor, " +
+          "<kbd>N</kbd> ends the turn. The panel shows the chance of each shot before you fire. " +
+          "<kbd>?</kbd> shows the rules, <kbd>Q</kbd> twice calls the mission off.",
+        move: ARROWS,
+        keys: [K("Enter", "Enter", "pick"), K("Tab", "Tab", "next"), K("g", "G", "grenade"), K("c", "C", "blow up"),
+          K("r", "R", "rally"), K("n", "N", "end turn"), K("Escape", "Esc", "back"), K("?", "?", "rules"), QUIT],
+      },
       bigger: {
-        kinds: ["Arcade"], v: "1.1", size: [480, 300], isnew: true,
+        kinds: ["Arcade"], v: "1.1", size: [480, 300],
         line: "A dot eats dots. Then the picture pulls back.",
         about: "Eat what is smaller than you and keep away from what is bigger. When you have grown enough, the picture pulls back, " +
           "and the dot turns out to be a cell in a drop of pond water. The cell was inside a fish. The fish lived on a moon. " +

@@ -101,7 +101,7 @@
     <div class="container">
       <h2>The games</h2>
       <p class="section-intro">
-        Twenty-one games come with the engine. Each has its own version, shown on its
+        Twenty-two games come with the engine. Each has its own version, shown on its
         title screen and tagged in the repo; the crate version is the engine's.
         Every one runs with <code>cargo run --release --example &lt;name&gt;</code>,
         and with <code>FUNKEY_PIXELS=kitty</code> in glass or kitty for real pixels.
@@ -112,6 +112,24 @@
       <p class="section-intro">Every game on one page, next to the rest of my software: <a href="https://isene.org/software/?tag=games">isene.org/software</a>.</p>
 
       <div class="grid">
+        <div class="card">
+          <img class="shot" src="img/squad.png" alt="squad: a hex map of fields and hedgerows in Normandy, American paratroopers under fire near the German guns, the log of the fighting below">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title"><a class="card-link" href="https://github.com/isene/funkey/tree/master/examples/squad">squad</a></h3>
+              <div class="card-kind">A solo squad game, 1944</div>
+              <div class="card-version">squad-v0.1</div>
+            </div>
+          </div>
+          <p class="card-desc">
+            Eight men, three missions: the guns at Brecourt Manor,
+            Pegasus Bridge at night and the houses of Foy in the snow.
+            The game plays the Germans, and you do not see them until
+            they fire. They stand in new places every time you play.
+          </p>
+          <pre><span class="cmd">cargo run --release --example squad</span></pre>
+        </div>
+
         <div class="card">
           <img class="shot" src="img/bigger.png" alt="bigger: a small orange fish among bigger fish and jellyfish in a blue sea, weed on the sand and light slanting down">
           <div class="card-head">

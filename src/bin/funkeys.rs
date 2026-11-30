@@ -12,7 +12,7 @@ use crust::{Crust, Cursor, Input, Pane, Popup};
 use std::io::Write;
 use std::path::PathBuf;
 
-const VERSION: &str = "1.18";
+const VERSION: &str = "1.19";
 const PAGE: &str = "https://isene.org/funkey/";
 
 struct Game {
@@ -26,6 +26,13 @@ struct Game {
 }
 
 const GAMES: &[Game] = &[
+    Game {
+        name: "squad",
+        kind: "Solo squad game",
+        blurb: "Normandy and the Ardennes, 1944",
+        keys: "The arrows move the cursor. Enter picks a man, then the hex he\nwalks to or the German he fires at. Tab picks the next man, Esc lets\ngo. G throws a grenade, C blows up a gun, R rallies a pinned man,\nN ends the turn. ? shows the rules, Q twice calls the mission off.\n\nEight men against Germans you do not see until they fire, and they\nstand in new places every time: Brecourt Manor, Pegasus Bridge, Foy.",
+        shot: include_bytes!("../../docs/img/squad.png"),
+    },
     Game {
         name: "bigger",
         kind: "A dot eats dots",

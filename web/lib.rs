@@ -100,3 +100,8 @@ mod bigger;
 #[path = "../examples/dust.rs"]
 #[allow(dead_code)]
 mod dust;
+
+#[cfg(feature = "squad")]
+#[path = "../examples/squad/main.rs"]
+#[allow(dead_code)]
+mod squad;

@@ -2,7 +2,7 @@
 #
 #   cargo build --release --target wasm32-unknown-unknown --features eliminator
 #
-# (or again, bigger, blocks, castle, chomp, climb, drive, dust, gems, invaders, jumpman, kart, marble, raid, salvo, soar, stack, vector, wargame)
+# (or again, bigger, blocks, castle, chomp, climb, drive, dust, gems, invaders, jumpman, kart, marble, raid, salvo, soar, squad, stack, vector, wargame)
 #
 # gives target/wasm32-unknown-unknown/release/funkey_web.wasm, which
 # funkey.js plays in a canvas (see index.html).
@@ -35,6 +35,7 @@ marble = []
 raid = []
 salvo = []
 soar = []
+squad = []
 stack = []
 vector = []
 wargame = []
