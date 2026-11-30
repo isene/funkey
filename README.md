@@ -84,6 +84,7 @@ Twenty games come with the engine, and Doom below:
 - `bigger`: a dot eats dots. Then the picture pulls back, and the dot turns out to be a cell. Later it is a fish, a moon, a star, a neutron star and a black hole, and each moves its own way: the moon falls round a giant, stars pull at each other, the neutron star breaks big rocks with its beam, and the black hole fades when it is not fed. Every world is painted at 960 by 600 pixels.
 - `dust`: a descent through caves where every pixel is a grain with rules of its own. Sand heaps, water finds its level, oil floats and burns, acid eats rock, and lava turns to stone in water. Four wands bore, burn, pour and blast. Five kinds of cave, drawn anew each run, with gold in the rock and a gate to the next depth.
 - `wargame`: turn by turn on a map of hexes, like the board wargames of the 1980s. Two scenarios of fourteen turns: North Africa 1942, Rommel's drive from the Gazala line for Tobruk and the Nile, where supply runs only ten hexes from the edge or a port; and Stalingrad 1942, from the German drive for the Volga and the Caucasus to the Soviet answer in the snow. Move, attack at odds a die decides, cut the enemy off from supply, and hold the cities with points when the last turn ends. Play either side against the computer, two players at one keyboard, or watch the computer play itself. The war is kept when you leave.
+- `squad`: eight men against Germans you cannot see, a solo game in the spirit of the 1980s squad games. Three missions on real ground: the guns at Brecourt Manor on D-Day morning, the bridge over the Caen canal in the dark, and the village of Foy across open snow in January 1945. Each man has four action points to move, fire or throw a grenade. A German shows himself when a man spots him, walks into him, or when he opens fire, and every game puts the Germans in new places and in new numbers.
 - `drive`: a car on a winding road over the hills, on the 3D rasterizer. Fetch the packages before the clock runs out, then more of them with less time. An arrow points at the nearest. Go fast, leave the road, regret it.
 
 ```bash
@@ -106,6 +107,7 @@ cargo run --release --example kart
 cargo run --release --example chomp
 cargo run --release --example blocks
 cargo run --release --example wargame
+cargo run --release --example squad
 ```
 
 `funkeys` is the picker: the games as cards with screenshots, Enter plays
