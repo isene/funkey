@@ -5,20 +5,16 @@
 //! step of the papers. Each stone shows the paper's own words and the
 //! objections the paper answers there. The text comes from the papers by
 //! build_proof.py in the FreeWill folder; nothing on a stone is written
-//! here.
+//! here. The walk names no paper and no author: only the framework.
 //!
 //!     cargo run --release --example proof
 //!
 //! Right walks on to the next stone, Left goes back, Up and Down scroll
-//! the text, O shows the objections one by one, 1, 2 and 3 go to a
-//! paper's first stone, Q quits. Standing still costs nothing: the
+//! the text, O shows the objections one by one, 1, 2 and 3 jump to the
+//! three titles, Q quits. Standing still costs nothing: the
 //! picture waits for a key. `PROOF_STOP=<n>` starts at stone n (from 1),
 //! `PROOF_STOP=end` at the end; `PROOF_BENCH=<frames>` times a walk with
 //! no terminal.
-//!
-//! Built with `PROOF_COURSE=1` in the environment it is the course
-//! version: it names no source, so the papers are parts and the title
-//! has no author.
 
 mod text;
 
@@ -37,7 +33,7 @@ const DOWN: i32 = 2;
 const SW: i32 = W / DOWN;
 const SH: i32 = H / DOWN;
 /// The walk's own version; the engine has its own.
-const VERSION: &str = "0.1";
+const VERSION: &str = "0.2";
 const I: M4 = M4([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]);
 
 const ZENITH: Rgb = 0x3a72c2;
@@ -60,10 +56,6 @@ const ROWS: usize = ((H - 24 - (PANEL + 44)) / LINE) as usize;
 /// The camera looks this much lower than its target, so the target sits
 /// above the panel.
 const ABOVE_PANEL: f32 = 0.15;
-/// The course version, set when built (see the top of this file).
-const COURSE: bool = option_env!("PROOF_COURSE").is_some();
-/// What the walk calls a paper.
-const PART: &str = if COURSE { "part" } else { "paper" };
 /// A web page has no quitting: Q starts the walk again there.
 const QUIT: &str = if cfg!(target_arch = "wasm32") { "" } else { "     Q quits" };
 
@@ -85,16 +77,6 @@ fn paper_color(p: u8) -> Rgb {
         2 => 0x56b6ee,
         _ => 0xc590f2,
     }
-}
-
-/// Text as the course shows it: "paper" becomes "part".
-fn as_course(s: &str) -> String {
-    s.replace("the paper's", "this part's").replace("the paper ", "this part ").replace("paper", "part").replace("Paper", "Part")
-}
-
-/// Text as this build shows it.
-fn say(s: &str) -> std::borrow::Cow<'_, str> {
-    if COURSE { as_course(s).into() } else { s.into() }
 }
 
 /// A paper's title is the heading of its first stone.
@@ -920,9 +902,9 @@ impl Walk {
     /// The lines the panel shows now.
     fn lines(&self) -> (String, Rgb, Vec<String>) {
         let stop = &STOPS[self.at];
-        if self.page == 0 { return (say(stop.head).into_owned(), paper_color(stop.paper), wrap(&say(stop.text), COLS)); }
+        if self.page == 0 { return (stop.head.to_string(), paper_color(stop.paper), wrap(stop.text, COLS)); }
         let (q, a) = stop.objections[self.page - 1];
-        (say(q).into_owned(), OBJECTION, wrap(&say(a), COLS))
+        (q.to_string(), OBJECTION, wrap(a, COLS))
     }
 }
 
@@ -1059,7 +1041,7 @@ impl Game for Walk {
                 self.draw_top(f);
                 if let Target::Stop(i) = m.to {
                     shade(f, H - 40, H, 0.7);
-                    write(f, MARGIN, H - 28, &say(STOPS[i].head), paper_color(STOPS[i].paper), 2);
+                    write(f, MARGIN, H - 28, STOPS[i].head, paper_color(STOPS[i].paper), 2);
                 }
             }
         }
@@ -1123,12 +1105,12 @@ impl Walk {
         if let Mode::End = self.mode { for p in &mut self.cache.px { *p = mix(*p, GLOW, 0.25); } }
     }
 
-    /// The paper's title on the left, a mark per stone on the right.
+    /// The title of this stretch of the walk on the left, a mark per
+    /// stone on the right.
     fn draw_top(&self, f: &mut Frame) {
         let stop = &STOPS[self.at];
         shade(f, 0, 26, 0.6);
-        let name = format!("{}{} {}: {}", PART[..1].to_uppercase(), &PART[1..], stop.paper, paper_title(stop.paper));
-        write(f, 12, 9, &name, paper_color(stop.paper), 1);
+        write(f, 12, 9, paper_title(stop.paper), paper_color(stop.paper), 1);
         let n = STOPS.len() as i32;
         let x0 = W - 14 - n * 12;
         for (i, s) in STOPS.iter().enumerate() {
@@ -1162,7 +1144,7 @@ impl Walk {
         let mut keys = String::from("LEFT RIGHT walk     UP DOWN read");
         let n = stop.objections.len();
         if n > 0 { keys += &format!("     O shows {n} objection{}", if n > 1 { "s" } else { "" }); }
-        keys += &format!("     1 2 3 {PART}s");
+        keys += "     1 2 3 jump";
         keys += QUIT;
         write(f, MARGIN, H - 15, &keys, QUIET, 1);
         f.text(W - 6 - Frame::text_width(VERSION, false, 1), H - 8, VERSION, 0x5a606a);
@@ -1178,16 +1160,12 @@ impl Walk {
             let t = format!("{}  {}", p, paper_title(p));
             write(f, (W - write_width(&t, 2)) / 2, y + 40 + p as i32 * 30, &t, paper_color(p), 2);
         }
-        if !COURSE {
-            let by = "Geir Isene";
-            write(f, (W - write_width(by, 2)) / 2, y + 170, by, INK, 2);
-        }
-        let keys = format!("RIGHT starts the walk     1 2 3 go to a {PART}{QUIT}");
+        let keys = format!("RIGHT starts the walk     1 2 3 jump there{QUIT}");
         write(f, (W - write_width(&keys, 1)) / 2, H - 15, &keys, QUIET, 1);
     }
 
     fn draw_end(&self, f: &mut Frame) {
-        let text = say(STOPS[STOPS.len() - 1].text);
+        let text = STOPS[STOPS.len() - 1].text;
         let lines = wrap(text.rsplit("\n\n").next().unwrap_or(""), 60);
         let h = lines.len() as i32 * 26 + 50;
         let y0 = H - h - 20;
@@ -1195,7 +1173,7 @@ impl Walk {
         for (k, line) in lines.iter().enumerate() {
             write(f, (W - write_width(line, 2)) / 2, y0 + 20 + k as i32 * 26, line, paper_color(3), 2);
         }
-        let keys = format!("LEFT goes back     RIGHT to the start     1 2 3 {PART}s{QUIT}");
+        let keys = format!("LEFT goes back     RIGHT to the start     1 2 3 jump{QUIT}");
         write(f, (W - write_width(&keys, 1)) / 2, H - 15, &keys, QUIET, 1);
     }
 }
@@ -1252,13 +1230,12 @@ mod tests {
     }
 
     #[test]
-    fn the_course_says_part_and_never_paper() {
+    fn no_stone_names_a_paper_or_a_part() {
         for s in STOPS {
             let all = std::iter::once(s.head).chain(std::iter::once(s.text)).chain(s.objections.iter().flat_map(|o| [o.0, o.1]));
             for t in all {
-                let c = as_course(t);
-                assert!(!c.to_lowercase().contains("paper") && !c.contains("this parts"), "{c}");
-                assert!(wrap(&c, COLS).iter().all(|l| l.chars().count() <= COLS));
+                let t = t.to_lowercase();
+                assert!(!t.contains("paper") && !t.contains("this part") && !t.contains("part 1"), "{t}");
             }
         }
     }
