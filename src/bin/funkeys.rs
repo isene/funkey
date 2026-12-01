@@ -12,7 +12,7 @@ use crust::{Crust, Cursor, Input, Pane, Popup};
 use std::io::Write;
 use std::path::PathBuf;
 
-const VERSION: &str = "1.19";
+const VERSION: &str = "1.20";
 const PAGE: &str = "https://isene.org/funkey/";
 
 struct Game {
