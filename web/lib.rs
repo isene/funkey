@@ -66,6 +66,11 @@ mod chomp;
 #[allow(dead_code)]
 mod kart;
 
+#[cfg(feature = "proof")]
+#[path = "../examples/proof/main.rs"]
+#[allow(dead_code)]
+mod proof;
+
 #[cfg(feature = "raid")]
 #[path = "../examples/raid.rs"]
 #[allow(dead_code)]
