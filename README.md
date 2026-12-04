@@ -116,7 +116,8 @@ cargo run --release --example proof
 the one under the cursor, `?` shows its keys. In a terminal with kitty
 graphics it gives the games real pixels. Every release on GitHub carries
 `funkeys` and every game as binaries for Linux and macOS; the fe2o3
-launcher fetches them all with `i` on its funkey card.
+launcher fetches them all with F2 on its funkey card, and `i` in the
+picker fetches a missing game through fe2o3.
 
 ## In a web page
 
@@ -195,7 +196,7 @@ writes the last frame. `DOOM_BENCH=1` times the renderer.
 The crate version is the engine's and moves only when the engine
 changes. Each game has its own version, shown on its title screen and
 tagged as `<game>-vX.Y`: `doom-v1.0`, `jumpman-v1.1`, `invaders-v1.0`,
-`drive-v1.0`, `soar-v1.1`, `climb-v1.0`, `castle-v1.1`, `gems-v1.3`, `salvo-v1.3`, `eliminator-v1.4`, `stack-v1.1`, `raid-v1.2`, `vector-v1.0`, `marble-v1.0`, `again-v1.2`, `kart-v1.3`, `chomp-v1.0`, `blocks-v0.4`, `wargame-v0.3`, `dust-v1.0`, `bigger-v1.1`, `squad-v0.1`. The picker is `funkeys-v1.20`.
+`drive-v1.0`, `soar-v1.1`, `climb-v1.0`, `castle-v1.1`, `gems-v1.3`, `salvo-v1.3`, `eliminator-v1.4`, `stack-v1.1`, `raid-v1.2`, `vector-v1.0`, `marble-v1.0`, `again-v1.2`, `kart-v1.3`, `chomp-v1.0`, `blocks-v0.4`, `wargame-v0.3`, `dust-v1.0`, `bigger-v1.1`, `squad-v0.1`. The picker is `funkeys-v1.21`.
 
 ## Using it
 

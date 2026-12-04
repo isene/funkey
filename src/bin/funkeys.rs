@@ -12,7 +12,7 @@ use crust::{Crust, Cursor, Input, Pane, Popup};
 use std::io::Write;
 use std::path::PathBuf;
 
-const VERSION: &str = "1.20";
+const VERSION: &str = "1.21";
 const PAGE: &str = "https://isene.org/funkey/";
 
 struct Game {
@@ -288,6 +288,15 @@ fn main() {
                 status.w = cols;
                 draw_all(&mut ui, &mut status, cols, rows);
             }
+            "i" => {
+                let before = ui.installed[ui.sel];
+                let said = fetch(&mut ui, &mut status);
+                if ui.installed[ui.sel] != before {
+                    draw_all(&mut ui, &mut status, cols, rows);
+                }
+                status.say(&said);
+                let _ = std::io::stdout().flush();
+            }
             "?" => {
                 show_keys(&mut ui, cols, rows);
                 draw_all(&mut ui, &mut status, cols, rows);
@@ -481,7 +490,7 @@ fn fit(s: &str, w: usize) -> String {
 fn help_line(ui: &Ui) -> String {
     if !ui.installed[ui.sel] {
         return style::dim(&format!(
-            "{} is not installed · i on the funkey card in fe2o3 fetches the games · q quit",
+            "{} is not installed · i fetches it · q quit",
             GAMES[ui.sel].name
         ));
     }
@@ -497,7 +506,7 @@ fn launch(ui: &mut Ui, status: &mut Pane) -> bool {
     let g = &GAMES[ui.sel];
     if !ui.installed[ui.sel] {
         status.say(&style::rgb(
-            &format!(" {} is not installed; i on the funkey card in fe2o3 fetches the games", g.name),
+            &format!(" {} is not installed; i fetches it", g.name),
             Some((255, 170, 80)),
             None,
             "",
@@ -586,6 +595,37 @@ fn unpack_shots() -> PathBuf {
         if !same { let _ = std::fs::write(&p, g.shot); }
     }
     dir
+}
+
+/// Fetch the chosen game from its latest release through fe2o3, which
+/// knows where each command lives and leaves a local build's link alone.
+/// Returns the line for the status bar.
+fn fetch(ui: &mut Ui, status: &mut Pane) -> String {
+    let name = GAMES[ui.sel].name;
+    let red = |s: String| style::rgb(&s, Some((255, 140, 120)), None, "");
+    if ui.installed[ui.sel] {
+        return style::dim(&format!(" {name} is already installed"));
+    }
+    let Some(fe2o3) = bin_path("fe2o3") else {
+        return red(" the fe2o3 launcher fetches the games: github.com/isene/fe2o3".into());
+    };
+    status.say(&style::dim(&format!(" fetching {name} …")));
+    match std::process::Command::new(fe2o3).args(["--install", name]).output() {
+        Ok(o) if o.status.success() => {
+            ui.installed[ui.sel] = bin_path(name).is_some();
+            let at = String::from_utf8_lossy(&o.stdout).trim().to_string();
+            style::rgb(&format!(" {name} → {at}"), Some((140, 220, 140)), None, "")
+        }
+        Ok(o) => {
+            let why = String::from_utf8_lossy(&o.stderr).trim().trim_start_matches("fe2o3: ").to_string();
+            if why.contains("unknown option") {
+                red(" this fe2o3 is too old to fetch one game; F2 on its funkey card fetches them all".into())
+            } else {
+                red(format!(" {name}: {why}"))
+            }
+        }
+        Err(e) => red(format!(" fe2o3: {e}")),
+    }
 }
 
 /// Where the game's binary is: PATH first, then the two places fe2o3
