@@ -12,7 +12,7 @@ use crust::{Crust, Cursor, Input, Pane, Popup};
 use std::io::Write;
 use std::path::PathBuf;
 
-const VERSION: &str = "1.21";
+const VERSION: &str = "1.22";
 const PAGE: &str = "https://isene.org/funkey/";
 
 struct Game {
@@ -26,6 +26,13 @@ struct Game {
 }
 
 const GAMES: &[Game] = &[
+    Game {
+        name: "nine",
+        kind: "Sudoku",
+        blurb: "Nine colours, and a teacher beside you",
+        keys: "The arrows move. 1 to 9 write a digit; the same digit again, 0 or\nBackspace take it out. Space switches between pen and notes. A\npencils in every digit that fits. H shows the next step and says\nwhy, H again writes it. U takes back, Q goes to the menu.\n\nEvery puzzle is made fresh and graded the way a person solves it:\neasy, medium, hard and fiendish. The puzzle waits when you leave.",
+        shot: include_bytes!("../../docs/img/nine.png"),
+    },
     Game {
         name: "squad",
         kind: "Solo squad game",
