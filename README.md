@@ -85,7 +85,7 @@ Twenty-three games come with the engine, and Doom below:
 - `dust`: a descent through caves where every pixel is a grain with rules of its own. Sand heaps, water finds its level, oil floats and burns, acid eats rock, and lava turns to stone in water. Four wands bore, burn, pour and blast. Five kinds of cave, drawn anew each run, with gold in the rock and a gate to the next depth.
 - `wargame`: turn by turn on a map of hexes, like the board wargames of the 1980s. Two scenarios of fourteen turns: North Africa 1942, Rommel's drive from the Gazala line for Tobruk and the Nile, where supply runs only ten hexes from the edge or a port; and Stalingrad 1942, from the German drive for the Volga and the Caucasus to the Soviet answer in the snow. Move, attack at odds a die decides, cut the enemy off from supply, and hold the cities with points when the last turn ends. Play either side against the computer, two players at one keyboard, or watch the computer play itself. The war is kept when you leave.
 - `squad`: eight men against Germans you cannot see, a solo game in the spirit of the 1980s squad games. Three missions on real ground: the guns at Brecourt Manor on D-Day morning, the bridge over the Caen canal in the dark, and the village of Foy across open snow in January 1945. Each man has four action points to move, fire or throw a grenade. A German shows himself when a man spots him, walks into him, or when he opens fire, and every game puts the Germans in new places and in new numbers.
-- `nine`: sudoku in nine colours. Every digit has a colour of its own, so a row that misses its blue shows at a glance. Each puzzle is made fresh and graded by a solver that works the way a person does: easy and medium need only singles, hard a digit locked in a line or a pair, fiendish a triple or an X-wing. H shows the next step and says why, and H again writes it. Pencil notes, take-backs, and the puzzle waits when you leave.
+- `sudoku`: nine digits in nine colours. Every digit has a colour of its own, so a row that misses its blue shows at a glance. Each puzzle is made fresh and graded by a solver that works the way a person does: easy and medium need only singles, hard a digit locked in a line or a pair, fiendish a triple or an X-wing. H shows the next step and says why, and H again writes it. Pencil notes, take-backs, and the puzzle waits when you leave.
 - `proof`: the three papers on free will from [isene.com/freewill](https://isene.com/freewill/) as a walk over a floating island in 3D. A path climbs from the rim to the summit past a standing stone for each step of the papers. Each stone shows the paper's own words and the objections it answers there; a script beside the papers takes the text from their LaTeX. Standing still costs nothing.
 - `drive`: a car on a winding road over the hills, on the 3D rasterizer. Fetch the packages before the clock runs out, then more of them with less time. An arrow points at the nearest. Go fast, leave the road, regret it.
 
@@ -110,7 +110,7 @@ cargo run --release --example chomp
 cargo run --release --example blocks
 cargo run --release --example wargame
 cargo run --release --example squad
-cargo run --release --example nine
+cargo run --release --example sudoku
 cargo run --release --example proof
 ```
 
@@ -198,7 +198,7 @@ writes the last frame. `DOOM_BENCH=1` times the renderer.
 The crate version is the engine's and moves only when the engine
 changes. Each game has its own version, shown on its title screen and
 tagged as `<game>-vX.Y`: `doom-v1.0`, `jumpman-v1.1`, `invaders-v1.0`,
-`drive-v1.0`, `soar-v1.1`, `climb-v1.0`, `castle-v1.1`, `gems-v1.3`, `salvo-v1.3`, `eliminator-v1.4`, `stack-v1.1`, `raid-v1.2`, `vector-v1.0`, `marble-v1.0`, `again-v1.2`, `kart-v1.3`, `chomp-v1.0`, `blocks-v0.4`, `wargame-v0.3`, `dust-v1.0`, `bigger-v1.1`, `squad-v0.1`. The picker is `funkeys-v1.21`.
+`drive-v1.0`, `soar-v1.1`, `climb-v1.0`, `castle-v1.1`, `gems-v1.3`, `salvo-v1.3`, `eliminator-v1.4`, `stack-v1.1`, `raid-v1.2`, `vector-v1.0`, `marble-v1.0`, `again-v1.2`, `kart-v1.3`, `chomp-v1.0`, `blocks-v0.4`, `wargame-v0.3`, `dust-v1.0`, `bigger-v1.1`, `squad-v0.1`, `sudoku-v1.0`. The picker is `funkeys-v1.22`.
 
 ## Using it
 

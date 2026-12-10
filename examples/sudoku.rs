@@ -1,10 +1,10 @@
-//! nine: sudoku in nine colours, with a teacher beside you.
+//! sudoku: nine digits in nine colours, with a teacher beside you.
 //!
 //! Fill the grid so that every row, every column and every box of three by
 //! three holds the digits 1 to 9 once. Every digit has a colour of its own,
 //! so a row that misses its blue shows at a glance.
 //!
-//!     cargo run --release --example nine
+//!     cargo run --release --example sudoku
 //!
 //! The arrows move. 1 to 9 write a digit; the same digit again, 0 or
 //! Backspace take it out. Space switches between pen and notes: in notes a
@@ -24,8 +24,8 @@
 //! A puzzle solved scores 100, 200, 400 or 800 by its level, less a tenth
 //! for each hint, and goes to the top ten.
 //!
-//! `NINE_START=<level 1 to 4>,<number>` starts a puzzle by its number;
-//! `NINE_BENCH=<frames>` times the game with no terminal.
+//! `SUDOKU_START=<level 1 to 4>,<number>` starts a puzzle by its number;
+//! `SUDOKU_BENCH=<frames>` times the game with no terminal.
 
 use funkey::particles::Particle;
 use funkey::*;
@@ -34,9 +34,9 @@ use std::sync::OnceLock;
 
 const W: i32 = 960;
 const H: i32 = 600;
-const GAME: &str = "nine";
+const GAME: &str = "sudoku";
 /// The game's own version; the engine has its own.
-const VERSION: &str = "0.1";
+const VERSION: &str = "1.0";
 
 /// A cell's side, and where the board and the panel beside it sit.
 const CELL: i32 = 60;
@@ -727,7 +727,7 @@ fn flash(t: f32) -> f32 {
 
 const ARROWS: [Key; 4] = [Key::Up, Key::Down, Key::Left, Key::Right];
 
-struct Nine {
+struct Sudoku {
     audio: Audio,
     snd: Sounds,
     art: Art,
@@ -771,11 +771,11 @@ struct Nine {
     scored: bool,
 }
 
-impl Nine {
-    fn new(keep: bool) -> Nine {
+impl Sudoku {
+    fn new(keep: bool) -> Sudoku {
         let mut particles = Particles::new();
         particles.gravity = 170.0;
-        let mut g = Nine {
+        let mut g = Sudoku {
             audio: Audio::off(),
             snd: Sounds::new(),
             art: Art::new(),
@@ -1123,11 +1123,11 @@ impl Nine {
             self.notes_mode = !self.notes_mode;
             self.audio.play(&self.snd.pencil, 0.6);
         }
-        if Nine::char_pressed(input, 'a') { self.all_notes(); }
-        if Nine::char_pressed(input, 'h') { self.hint_key(); }
-        if Nine::char_pressed(input, 'u') { self.take_back(); }
-        if Nine::char_pressed(input, 'p') { return Flow::Pause; }
-        if self.mode == Mode::Play && (Nine::char_pressed(input, 'q') || input.pressed(Key::Escape)) {
+        if Sudoku::char_pressed(input, 'a') { self.all_notes(); }
+        if Sudoku::char_pressed(input, 'h') { self.hint_key(); }
+        if Sudoku::char_pressed(input, 'u') { self.take_back(); }
+        if Sudoku::char_pressed(input, 'p') { return Flow::Pause; }
+        if self.mode == Mode::Play && (Sudoku::char_pressed(input, 'q') || input.pressed(Key::Escape)) {
             self.save();
             self.title();
             return Flow::Continue;
@@ -1155,12 +1155,12 @@ impl Nine {
             }
             return Flow::Continue;
         }
-        if Nine::char_pressed(input, 'q') || input.pressed(Key::Escape) { return Flow::Quit; }
+        if Sudoku::char_pressed(input, 'q') || input.pressed(Key::Escape) { return Flow::Quit; }
         if self.time - self.title_at < 4.2 { Flow::Continue } else { Flow::Wait }
     }
 }
 
-impl Game for Nine {
+impl Game for Sudoku {
     fn update(&mut self, input: &Input, dt: f32) -> Flow {
         self.time += dt;
         let now = self.time;
@@ -1173,7 +1173,7 @@ impl Game for Nine {
         match self.mode {
             Mode::Title => self.update_title(input),
             Mode::Deal => {
-                if input.pressed(Key::Escape) || Nine::char_pressed(input, 'q') {
+                if input.pressed(Key::Escape) || Sudoku::char_pressed(input, 'q') {
                     (self.level, self.number) = self.back;
                     self.title();
                     return Flow::Continue;
@@ -1191,11 +1191,11 @@ impl Game for Nine {
                     if self.keep { scores::record(GAME, self.score); }
                 }
                 if t > CARD {
-                    if input.pressed(Key::Enter) || Nine::char_pressed(input, 'n') {
+                    if input.pressed(Key::Enter) || Sudoku::char_pressed(input, 'n') {
                         self.deal(self.level, None);
                         return Flow::Continue;
                     }
-                    if Nine::char_pressed(input, 'q') || input.pressed(Key::Escape) {
+                    if Sudoku::char_pressed(input, 'q') || input.pressed(Key::Escape) {
                         self.title();
                         return Flow::Continue;
                     }
@@ -1244,7 +1244,7 @@ fn wrap(s: &str, width: usize) -> Vec<String> {
     lines
 }
 
-impl Nine {
+impl Sudoku {
     /// How much light the passing effects throw on a cell, and its colour.
     fn light(&self, i: usize) -> (f32, Rgb) {
         let mut best = (0.0, WHITE);
@@ -1349,7 +1349,7 @@ impl Nine {
 
     fn draw_panel(&self, f: &mut Frame) {
         let lv = &LEVELS[self.level];
-        f.fancy_text(PCX, GY + 4, "NINE", 7, 1.98, (0xfff3c4, 0xffa94d));
+        f.fancy_text(PCX, GY + 4, "SUDOKU", 7, 1.98, (0xfff3c4, 0xffa94d));
         f.text_scaled(PX, GY + 70, lv.name, lv.color, true, 2);
         let num = format!("#{}", self.number);
         f.text_scaled(PX + PW - Frame::text_width(&num, true, 2), GY + 70, &num, DIM, true, 2);
@@ -1429,14 +1429,14 @@ impl Nine {
     fn draw_title(&self, f: &mut Frame) {
         let t = self.time - self.title_at;
         let gleam = if t < 4.0 { t } else { 1.98 };
-        f.fancy_text(W / 2, 46, "NINE", 16, gleam, (0xfff3c4, 0xffa94d));
+        f.fancy_text(W / 2, 46, "SUDOKU", 16, gleam, (0xfff3c4, 0xffa94d));
         // The nine digits in their colours, rising one after another.
         for d in 1..=9u8 {
             let rise = ((t * 3.0 - d as f32 * 0.25).clamp(0.0, 1.0) * std::f32::consts::PI).sin();
             let x = W / 2 + (d as i32 - 5) * 64;
             ink(f, &self.art.big[d as usize], x, 206 - (rise * 10.0) as i32, HUE[d as usize], 0.5, 1.0);
         }
-        f.text_centered(W / 2, 252, "Sudoku in nine colours, with a teacher beside you", DIM, true, 2);
+        f.text_centered(W / 2, 252, "Nine colours, and a teacher beside you", DIM, true, 2);
         let rows = self.menu();
         let (mx, my) = (150, 300);
         for (n, row) in rows.iter().enumerate() {
@@ -1470,11 +1470,11 @@ impl Nine {
     }
 }
 
-fn nine() -> Nine {
-    let mut game = Nine::new(true);
+fn sudoku() -> Sudoku {
+    let mut game = Sudoku::new(true);
     game.audio = Audio::open();
     game.title();
-    if let Ok(s) = std::env::var("NINE_START") {
+    if let Ok(s) = std::env::var("SUDOKU_START") {
         let mut w = s.split(',').map(|p| p.trim().parse::<u32>().ok());
         let level = w.next().flatten().unwrap_or(1).clamp(1, 4) as usize - 1;
         game.deal(level, w.next().flatten());
@@ -1484,22 +1484,22 @@ fn nine() -> Nine {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() {
-    // NINE_BENCH=<frames> plays a hard puzzle with no terminal and prints
+    // SUDOKU_BENCH=<frames> plays a hard puzzle with no terminal and prints
     // the time one frame takes.
-    if let Ok(n) = std::env::var("NINE_BENCH") {
-        let mut game = Nine::new(false);
+    if let Ok(n) = std::env::var("SUDOKU_BENCH") {
+        let mut game = Sudoku::new(false);
         game.deal(2, Some(12345));
         while game.mode == Mode::Deal { game.deal_step(); }
         let frame = bench(&mut game, &Input::new(), Config { width: W, height: H, fps: 60 }, n.parse().unwrap_or(600));
-        if let Ok(p) = std::env::var("NINE_SHOT") { let _ = std::fs::write(p, frame.to_ppm()); }
+        if let Ok(p) = std::env::var("SUDOKU_SHOT") { let _ = std::fs::write(p, frame.to_ppm()); }
         return;
     }
-    let mut game = nine();
+    let mut game = sudoku();
     run(&mut game, Config { width: W, height: H, fps: 60 });
 }
 
 #[cfg(target_arch = "wasm32")]
-funkey::web!(nine(), Config { width: W, height: H, fps: 60 });
+funkey::web!(sudoku(), Config { width: W, height: H, fps: 60 });
 
 #[cfg(test)]
 mod tests {
@@ -1514,14 +1514,14 @@ mod tests {
         g
     }
 
-    fn made(level: usize, number: u32) -> Nine {
-        let mut g = Nine::new(false);
+    fn made(level: usize, number: u32) -> Sudoku {
+        let mut g = Sudoku::new(false);
         g.deal(level, Some(number));
         while g.mode == Mode::Deal { g.update(&Input::new(), DT); }
         g
     }
 
-    fn press(g: &mut Nine, key: Key) -> Flow {
+    fn press(g: &mut Sudoku, key: Key) -> Flow {
         let mut input = Input::new();
         input.inject(key);
         g.update(&input, DT)
@@ -1682,7 +1682,7 @@ mod tests {
         if g.given[3] == 0 { g.b.val[3] = 0; }
         g.hints = 2;
         let text = g.text();
-        let mut h = Nine::new(false);
+        let mut h = Sudoku::new(false);
         assert!(h.restore(&text));
         assert_eq!((h.level, h.number, h.hints, h.given, h.answer), (2, 55_555, 2, g.given, g.answer));
         assert_eq!(h.b, g.b);
@@ -1716,11 +1716,11 @@ mod tests {
         assert_eq!(g.number, 77_000);
     }
 
-    /// Pictures of the game for judging the look: `NINE_PICS=<folder>`.
+    /// Pictures of the game for judging the look: `SUDOKU_PICS=<folder>`.
     #[test]
     #[ignore]
     fn pictures() {
-        let Ok(dir) = std::env::var("NINE_PICS") else { return };
+        let Ok(dir) = std::env::var("SUDOKU_PICS") else { return };
         let mut f = Frame::new(W, H);
         let mut g = made(2, 12_345);
         g.title();

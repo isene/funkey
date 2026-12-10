@@ -61,7 +61,7 @@ server.listen(0, "127.0.0.1", async () => {
   try {
     await page.goto(base);
     await page.waitForSelector(".card");
-    check("the lobby shows fifteen games", (await page.$$(".card")).length === 15);
+    check("the lobby shows sixteen games", (await page.$$(".card")).length === 16);
     check("the lobby greets", (await page.textContent("h1")) === "Welcome to the funkey game room.");
     // The heading's gradient is painted only inside its box: the tail of
     // the g in "funkey" once fell outside it. Look for gold just under
@@ -81,7 +81,7 @@ server.listen(0, "127.0.0.1", async () => {
     await page.fill("#search", "");
     await page.click(".chip[data-kind=Thinking]");
     const thinking = await page.$$eval(".card:not([hidden])", e => e.map(x => x.dataset.name));
-    check("a kind shows its games", thinking.join() === "squad,wargame,stack,again", thinking);
+    check("a kind shows its games", thinking.join() === "sudoku,squad,wargame,stack,again", thinking);
 
     // A big saved value grows the game's memory as it is handed over.
     // funkey.js once looked at the memory first, and the page broke.

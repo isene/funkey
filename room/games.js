@@ -17,8 +17,25 @@
   window.ROOM = {
     KINDS: ["Arcade", "Shooting", "Thinking", "Adventure", "Racing"],
     GAMES: {
+      sudoku: {
+        kinds: ["Thinking"], v: "1.0", size: [960, 600], isnew: true,
+        line: "Nine digits in nine colours, and a teacher beside you.",
+        about: "Sudoku where every digit has a colour of its own, so a row that misses its blue shows at a glance. " +
+          "Every puzzle is made fresh, at four levels from easy to fiendish, and always has one answer. " +
+          "Stuck? H shows the next step and says why, and H again writes it, for a tenth of the score.",
+        alt: "sudoku: a board of digits, each in its own colour, a row just filled lighting up",
+        help: "The arrows move. <kbd>1</kbd> to <kbd>9</kbd> write a digit; the same digit again, <kbd>0</kbd> or " +
+          "<kbd>Backspace</kbd> take it out. <kbd>Space</kbd> switches between pen and notes. <kbd>A</kbd> pencils in every digit " +
+          "that still fits. <kbd>H</kbd> shows the next step, <kbd>H</kbd> again writes it. <kbd>U</kbd> takes back, " +
+          "<kbd>Q</kbd> goes to the menu, where the puzzle waits.",
+        move: ARROWS,
+        keys: [K("1", "1"), K("2", "2"), K("3", "3"), K("4", "4"), K("5", "5"), K("6", "6"), K("7", "7"), K("8", "8"), K("9", "9"),
+          K("0", "0", "rub out"), K(" ", "Space", "notes"), K("a", "A", "all notes"), K("h", "H", "hint"), K("u", "U", "take back"),
+          K("Enter", "Enter"), QUIT],
+        wide: true,
+      },
       squad: {
-        kinds: ["Thinking"], v: "0.1", size: [960, 600], isnew: true,
+        kinds: ["Thinking"], v: "0.1", size: [960, 600],
         line: "Eight men, three missions of 1944, and Germans you do not see until they fire.",
         about: "A solo squad game in the spirit of the 1980s boxed games: you lead eight American paratroopers, and the game plays the Germans. " +
           "Blow up the guns at Brecourt Manor, hold Pegasus Bridge at night, or take the houses of Foy in the snow. " +

@@ -56,10 +56,10 @@ mod marble;
 #[allow(dead_code)]
 mod again;
 
-#[cfg(feature = "nine")]
-#[path = "../examples/nine.rs"]
+#[cfg(feature = "sudoku")]
+#[path = "../examples/sudoku.rs"]
 #[allow(dead_code)]
-mod nine;
+mod sudoku;
 
 #[cfg(feature = "chomp")]
 #[path = "../examples/chomp.rs"]
